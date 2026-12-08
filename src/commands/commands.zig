@@ -1,0 +1,40 @@
+const std = @import("std");
+
+const Context = @import("../Context.zig");
+
+const init_command = @import("init_command.zig");
+const flake_command = @import("flake_command.zig");
+const license_command = @import("license_command.zig");
+
+fn print_version() void {
+    std.debug.print("version 0.0.1\n", .{});
+}
+
+pub fn parse(ctx: Context, args: []const [:0]const u8) !void {
+    var help = false;
+
+    var i: usize = 1;
+    while (i < args.len) : (i += 1) {
+        const arg = args[i];
+        if (std.mem.eql(u8, arg, "-v") or std.mem.eql(u8, arg, "--version")) {
+            print_version();
+            break;
+        } else if (std.mem.eql(u8, arg, "-h") or std.mem.eql(u8, arg, "--help")) {
+            help = true;
+        } else if (std.mem.eql(u8, arg, "i") or std.mem.eql(u8, arg, "init")) {
+            i += 1;
+            if (i >= args.len) return error.MissingInitValue;
+            try init_command.run(ctx, args[i]);
+        } else if (std.mem.eql(u8, arg, "f") or std.mem.eql(u8, arg, "flake")) {
+            i += 1;
+            if (i >= args.len) return error.MissingFlakeValue;
+            try flake_command.run(ctx, args[i]);
+        } else if (std.mem.eql(u8, arg, "l") or std.mem.eql(u8, arg, "license")) {
+            i += 1;
+            if (i >= args.len) return error.MissingLicenseValue;
+            try license_command.run(ctx, args[i]);
+        } else {
+            std.debug.print("Unknown argument: {s}\n", .{arg});
+        }
+    }
+}
