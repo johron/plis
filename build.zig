@@ -1,4 +1,5 @@
 const std = @import("std");
+const manifest = @import("build.zig.zon");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
@@ -16,6 +17,10 @@ pub fn build(b: *std.Build) void {
 
     const clap = b.dependency("clap", .{});
     exe.root_module.addImport("clap", clap.module("clap"));
+
+    const options = b.addOptions();
+    options.addOption([]const u8, "version", manifest.version);
+    exe.root_module.addOptions("build_options", options);
 
     b.installArtifact(exe);
 

@@ -34,7 +34,7 @@ pub fn get(io: std.Io, base_allocator: std.mem.Allocator) !Config {
         return error.InvalidConfig;
     };
 
-    std.debug.print("{any}\n", .{parsed});
+    // std.debug.print("{any}\n", .{parsed});
 
     return parsed;
 }
