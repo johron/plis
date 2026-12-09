@@ -5,6 +5,7 @@ const Context = @import("../Context.zig");
 const init_command = @import("init_command.zig");
 const flake_command = @import("flake_command.zig");
 const license_command = @import("license_command.zig");
+const fetch_command = @import("fetch_command.zig");
 
 fn print_version() void {
     std.debug.print("version 0.0.1\n", .{});
@@ -33,6 +34,8 @@ pub fn parse(ctx: Context, args: []const [:0]const u8) !void {
             i += 1;
             if (i >= args.len) return error.MissingLicenseValue;
             try license_command.run(ctx, args[i]);
+        } else if (std.mem.eql(u8, arg, "fetch")) {
+            try fetch_command.run(ctx);
         } else {
             std.debug.print("Unknown argument: {s}\n", .{arg});
         }
