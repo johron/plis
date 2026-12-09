@@ -1,17 +1,17 @@
 const std = @import("std");
 const build_options = @import("build_options");
 
-pub fn print_version() void {
+pub fn printVersion() void {
     std.debug.print("plis {s}\n", .{build_options.version});
 }
 
-pub fn print_usage() void {
+pub fn printUsage() void {
     std.debug.print("Usage: plis [OPTIONS] <command>\n", .{});
 }
 
-pub fn print_help() void {
+pub fn printHelp() void {
     std.debug.print("plis {s}\nPretty Little Init Script\n\n", .{build_options.version});
-    print_usage();
+    printUsage();
 
     const help_string =
         \\Commands:

@@ -15,8 +15,13 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    const clap = b.dependency("clap", .{});
-    exe.root_module.addImport("clap", clap.module("clap"));
+    const libgit2_dep = b.dependency("libgit2", .{
+        .target = target,
+        .optimize = optimize,
+        .@"enable-ssh" = true,
+    });
+
+    exe.root_module.addImport("git2", libgit2_dep.module("git2"));
 
     const options = b.addOptions();
     options.addOption([]const u8, "version", manifest.version);

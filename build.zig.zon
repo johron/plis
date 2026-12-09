@@ -4,9 +4,9 @@
     .fingerprint = 0x7685bdacbf8eb07f, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
-        .clap = .{
-            .url = "https://github.com/Hejsil/zig-clap/archive/refs/tags/0.13.0.tar.gz",
-            .hash = "clap-0.13.0-oBajB4XpAQDFFwkiIozDJLhwuw9fNbXmKCDt9auWzzWr",
+        .libgit2 = .{
+            .url = "git+https://github.com/allyourcodebase/libgit2#5dde0198ab06957bc3367a1c7158a2007a0efbae",
+            .hash = "libgit2-1.0.0+1.9.0-uizqTdn9AADHbRkXInOZeG8urdf69XCpUgvdKVt_e3Vf",
         },
     },
     .paths = .{

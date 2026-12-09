@@ -12,10 +12,10 @@ pub fn parse(ctx: Context, args: []const [:0]const u8) !void {
     while (i < args.len) : (i += 1) {
         const arg = args[i];
         if (std.mem.eql(u8, arg, "-v") or std.mem.eql(u8, arg, "--version")) {
-            help.print_version();
+            help.printVersion();
             return;
         } else if (std.mem.eql(u8, arg, "-h") or std.mem.eql(u8, arg, "--help")) {
-            help.print_help();
+            help.printHelp();
             return;
         } else if (std.mem.eql(u8, arg, "i") or std.mem.eql(u8, arg, "init")) {
             i += 1;
@@ -37,11 +37,11 @@ pub fn parse(ctx: Context, args: []const [:0]const u8) !void {
             return;
         } else {
             std.debug.print("error: unrecognized subcommand '{s}'\n\n", .{arg});
-            help.print_usage();
+            help.printUsage();
             std.debug.print("\nFor more information, try '--help'\n", .{});
             return;
         }
     }
 
-    help.print_help();
+    help.printHelp();
 }
