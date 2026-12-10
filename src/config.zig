@@ -9,14 +9,13 @@ pub const Config = struct {
 
 pub fn get(ctx: Context) !Config {
     try ensureDirectory(ctx);
+    try ensureConfigFile(ctx);
 
     var path_buf: [std.fs.max_path_bytes]u8 = undefined;
     const config_dir = try util.getConfigDir(ctx.env, &path_buf);
 
     const suffix = try std.fmt.bufPrint(path_buf[config_dir.len..], "/config.json", .{});
     const path = path_buf[0 .. config_dir.len + suffix.len];
-
-    std.debug.print("{s}", .{path});
 
     const file = try std.Io.Dir.openFileAbsolute(ctx.io, path, .{});
     defer file.close(ctx.io);
@@ -35,7 +34,7 @@ pub fn get(ctx: Context) !Config {
     scanner.enableDiagnostics(&diagnostics);
 
     const parsed = std.json.parseFromTokenSourceLeaky(Config, arena.allocator(), &scanner, .{}) catch |err| {
-        std.log.err("Failed to parse {s} at line {d}, col {d}: {s}", .{
+        std.log.err("failed to parse {s} at line {d}, col {d}: {s}", .{
             path,
             diagnostics.getLine(),
             diagnostics.getColumn(),
@@ -47,7 +46,49 @@ pub fn get(ctx: Context) !Config {
     return parsed;
 }
 
-fn ensureConfigFile(ctx: Context) !void {}
+fn ensureConfigFile(ctx: Context) !void {
+    var path_buf: [std.fs.max_path_bytes]u8 = undefined;
+    const config_dir = try util.getConfigDir(ctx.env, &path_buf);
+
+    const suffix = try std.fmt.bufPrint(path_buf[config_dir.len..], "/config.json", .{});
+    const path = path_buf[0 .. config_dir.len + suffix.len];
+
+    var exists: bool = true;
+    std.Io.Dir.accessAbsolute(
+        ctx.io,
+        path,
+        .{},
+    ) catch |err| switch (err) {
+        error.FileNotFound => exists = false,
+        else => return err,
+    };
+
+    if (exists) {
+        return;
+    }
+
+    var arena = std.heap.ArenaAllocator.init(ctx.base_allocator);
+    defer arena.deinit();
+
+    const config = Config{
+        .repo = "johron/plis-repo", // use my plis repo as default
+    };
+
+    const json_str = try std.json.Stringify.valueAlloc(arena.allocator(), config, .{
+        .whitespace = .indent_2,
+    });
+
+    const file = try std.Io.Dir.cwd().createFile(ctx.io, path, .{});
+    defer file.close(ctx.io);
+
+    var buffer: [1024]u8 = undefined;
+    var file_writer = file.writer(ctx.io, &buffer);
+    const writer = &file_writer.interface;
+
+    try writer.writeAll(json_str);
+
+    try writer.flush();
+}
 
 pub fn ensureDirectory(ctx: Context) !void {
     var path_buf: [std.fs.max_path_bytes]u8 = undefined;
