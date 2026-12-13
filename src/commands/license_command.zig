@@ -1,7 +1,7 @@
 const Context = @import("../Context.zig");
 
-pub fn run(ctx: Context, value: []const u8) !void {
+pub fn run(ctx: Context, path: []const u8) !void {
     _ = ctx; // autofix
-    _ = value; // autofix
+    _ = path; // autofix
     return error.TODO;
 }

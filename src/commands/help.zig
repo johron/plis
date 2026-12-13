@@ -15,10 +15,10 @@ pub fn printHelp() void {
 
     const help_string =
         \\Commands:
-        \\  init (i)     Import flake, template and language's project initialization command
-        \\  flake (f)    Import flake and direnv things
-        \\  license (l)  Import license
-        \\  fetch        Fetch updates from your plis repo
+        \\  --init (-i)     Import flake, template and language's project initialization command
+        \\  --flake (-f)    Import flake and direnv things
+        \\  --license (-l)  Import license
+        \\  --fetch         Fetch updates from your plis repo
         \\
         \\Options:
         \\  -h, --help     Print help
