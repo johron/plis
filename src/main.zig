@@ -5,7 +5,7 @@ const config_system = @import("config.zig");
 const Context = @import("Context.zig");
 
 pub fn main(init: std.process.Init) !void {
-    const base_allocator = init.arena.allocator();
+    const base_allocator = init.gpa;
 
     var ctx = Context{
         .io = init.io,
@@ -15,6 +15,7 @@ pub fn main(init: std.process.Init) !void {
     };
 
     ctx.config = try config_system.get(ctx);
+    defer base_allocator.free(ctx.config.repo);
 
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     try commands.parse(ctx, args);

@@ -22,6 +22,7 @@ pub fn get(ctx: Context) !Config {
 
     const stat = try file.stat(ctx.io);
     const contents = try ctx.base_allocator.alloc(u8, stat.size);
+    defer ctx.base_allocator.free(contents);
     const bytes_read = try file.readPositionalAll(ctx.io, contents, 0);
 
     var arena = std.heap.ArenaAllocator.init(ctx.base_allocator);
@@ -43,7 +44,9 @@ pub fn get(ctx: Context) !Config {
         return error.InvalidConfig;
     };
 
-    return parsed;
+    return .{
+        .repo = try ctx.base_allocator.dupe(u8, parsed.repo),
+    };
 }
 
 fn ensureConfigFile(ctx: Context) !void {
