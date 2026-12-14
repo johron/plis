@@ -36,6 +36,7 @@ pub fn parse(ctx: Context, args: []const [:0]const u8) !void {
             print_help = false;
         } else if (std.mem.eql(u8, arg, "--fetch")) {
             try fetch_command.run(ctx);
+            print_help = false;
         } else {
             std.debug.print("error: unrecognized subcommand '{s}'\n\n", .{arg});
             help.printUsage();

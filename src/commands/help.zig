@@ -10,7 +10,7 @@ pub fn printUsage() void {
 }
 
 pub fn printHelp() void {
-    std.debug.print("plis {s}\nPretty Little Init Script\n\n", .{build_options.version});
+    std.debug.print("plis {s}\nPLease Init Stuff\n\n", .{build_options.version});
     printUsage();
 
     const help_string =

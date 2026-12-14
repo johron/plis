@@ -83,7 +83,7 @@ fn downloadRepo(
 
     var req = try client.request(.GET, uri, .{
         .extra_headers = &.{
-            .{ .name = "User-Agent", .value = "pretty-little-init-script" },
+            .{ .name = "User-Agent", .value = "please-init-stuff" },
             .{ .name = "Accept", .value = "application/vnd.github+json" },
         },
     });
