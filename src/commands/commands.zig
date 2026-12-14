@@ -44,5 +44,7 @@ pub fn parse(ctx: Context, args: []const [:0]const u8) !void {
         }
     }
 
-    help.printHelp();
+    if (print_help) {
+        help.printHelp();
+    }
 }
